@@ -8,14 +8,14 @@ import Reveal from '@/components/site/Reveal';
 import RichText from '@/components/site/RichText';
 import SectionHeader from '@/components/site/SectionHeader';
 import { getProjects, getSettings } from '@/lib/data-service';
-import { capabilities, site, workProcess } from '@/lib/site';
+import { capabilities, pageMetadata, site, workProcess } from '@/lib/site';
 import styles from './about.module.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'About',
     description: `${site.name} is an AI & ML engineer, full-stack developer and founder of Faberon Group Technologies, with ${site.yearsExperience} of experience.`,
-    alternates: { canonical: '/about' },
-};
+    path: '/about',
+});
 
 export default async function AboutPage() {
     const [settings, projects] = await Promise.all([getSettings(), getProjects(true)]);

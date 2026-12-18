@@ -10,7 +10,7 @@ import Reveal from '@/components/site/Reveal';
 import RichText from '@/components/site/RichText';
 import StatusBadge from '@/components/site/StatusBadge';
 import { getProjectBySlug, getProjects } from '@/lib/data-service';
-import { SITE_URL, site } from '@/lib/site';
+import { SITE_URL, pageMetadata, site } from '@/lib/site';
 import styles from './case-study.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,17 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const project = await getProjectBySlug(slug);
     if (!project || !project.published) return { title: 'Project not found' };
 
-    return {
-        title: project.title,
-        description: project.description,
-        alternates: { canonical: `/projects/${project.slug}` },
-        openGraph: {
-            type: 'article',
-            url: `/projects/${project.slug}`,
-            title: `${project.title} | ${site.name}`,
-            description: project.description,
-        },
-    };
+    return pageMetadata({ title: project.title, description: project.description, path: `/projects/${project.slug}` });
 }
 
 const isPlayStore = (url?: string | null) => !!url && url.includes('play.google.com');
