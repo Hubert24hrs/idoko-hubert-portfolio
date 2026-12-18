@@ -55,7 +55,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: '/',
     siteName: site.name,
     title: `${site.name} | AI & ML Engineer and Full-Stack Developer`,
     description,

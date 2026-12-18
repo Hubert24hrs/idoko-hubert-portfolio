@@ -88,3 +88,19 @@ export const workProcess = [
     { title: 'Build', body: 'Ship in small steps so you see working software early and often.' },
     { title: 'Launch', body: 'Test, deploy to production and hand over the code and documentation.' },
 ] as const;
+
+/**
+ * Per-page metadata. A page that sets its own openGraph replaces the root one entirely,
+ * so the shared OG image, URL and Twitter tags are set here for every page.
+ */
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }) {
+    const fullTitle = `${title} | ${site.name}`;
+    const images = ['/opengraph-image'];
+    return {
+        title,
+        description,
+        alternates: { canonical: path },
+        openGraph: { type: 'website' as const, url: path, siteName: site.name, title: fullTitle, description, images },
+        twitter: { card: 'summary_large_image' as const, title: fullTitle, description, images },
+    };
+}

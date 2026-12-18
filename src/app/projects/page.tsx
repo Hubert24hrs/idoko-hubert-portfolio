@@ -6,14 +6,15 @@ import ProjectsExplorer from '@/components/site/ProjectsExplorer';
 import ProjectCard from '@/components/site/ProjectCard';
 import SectionHeader from '@/components/site/SectionHeader';
 import { getProjects } from '@/lib/data-service';
+import { pageMetadata } from '@/lib/site';
 import styles from './projects.module.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Work',
     description:
         'Case studies of AI, mobile, web and data projects by Idoko Hubert, including the apps he built as founder of Faberon Group Technologies.',
-    alternates: { canonical: '/projects' },
-};
+    path: '/projects',
+});
 
 export default async function ProjectsPage() {
     const projects = await getProjects(true);

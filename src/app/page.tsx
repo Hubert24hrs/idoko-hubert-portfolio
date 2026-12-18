@@ -13,6 +13,8 @@ import { getCertifications, getProjects, getTestimonials } from '@/lib/data-serv
 import { capabilities, site, stats, workProcess } from '@/lib/site';
 import styles from './page.module.css';
 
+export const metadata = { openGraph: { url: '/' } };
+
 const capabilityIcons = { ai: Brain, data: Database, fullstack: Layers, mobile: Smartphone, cloud: Cloud } as const;
 
 export default async function Home() {

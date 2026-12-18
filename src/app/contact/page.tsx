@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
-import { Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/site/ContactForm';
-import { site } from '@/lib/site';
+import { pageMetadata, site } from '@/lib/site';
 import styles from './contact.module.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Contact',
     description: `Get in touch with ${site.name} about AI, data, web or mobile projects.`,
-    alternates: { canonical: '/contact' },
-};
+    path: '/contact',
+});
 
 const channels = [
     { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: Mail },
@@ -18,6 +18,9 @@ const channels = [
     { label: 'LinkedIn', value: 'Idoko Hubert', href: site.links.linkedin, icon: Linkedin },
     { label: 'GitHub', value: 'Hubert24hrs', href: site.links.github, icon: Github },
 ];
+
+// Messages are stored in the database; without one, point people straight to email
+const formEnabled = Boolean(process.env.DATABASE_URL);
 
 export default function ContactPage() {
     return (
@@ -65,7 +68,21 @@ export default function ContactPage() {
                         </li>
                     </ul>
                 </div>
-                <ContactForm email={site.email} />
+                {formEnabled ? (
+                    <ContactForm email={site.email} />
+                ) : (
+                    <div className={styles.emailPanel}>
+                        <Mail aria-hidden="true" className={styles.emailIcon} />
+                        <h2>The quickest way to reach me is email.</h2>
+                        <p>
+                            Send a few lines about the project, the timeline and anything I should know, and I&apos;ll get back
+                            to you.
+                        </p>
+                        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Project enquiry')}`} className="btn btn-primary">
+                            Email {site.email} <ArrowUpRight aria-hidden="true" />
+                        </a>
+                    </div>
+                )}
             </main>
             <Footer showCta={false} />
         </>
