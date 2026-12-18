@@ -1,14 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Brain, Cloud, Database, Github, Layers, Linkedin, Smartphone } from 'lucide-react';
+import { ArrowRight, Brain, Cloud, Database, Github, Layers, Linkedin, Smartphone } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Certifications from '@/components/Certifications';
 import Testimonials from '@/components/Testimonials';
-import ProjectCard from '@/components/site/ProjectCard';
 import Reveal from '@/components/site/Reveal';
 import SectionHeader from '@/components/site/SectionHeader';
-import StatusBadge from '@/components/site/StatusBadge';
+import StackShelf from '@/components/site/StackShelf';
 import { getCertifications, getProjects, getTestimonials } from '@/lib/data-service';
 import { capabilities, site, stats, workProcess } from '@/lib/site';
 import styles from './page.module.css';
@@ -24,10 +23,6 @@ export default async function Home() {
     getTestimonials(true),
   ]);
 
-  const featured = projects.filter((p) => p.featured).slice(0, 5);
-  const lead = featured.slice(0, 2);
-  const rest = featured.slice(2);
-  const products = projects.filter((p) => p.company);
 
   return (
     <>
@@ -101,73 +96,30 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Selected work */}
+        {/* Work, filed by tech stack */}
         <section className="section" aria-labelledby="work-title">
           <div className="container">
             <SectionHeader
-              eyebrow="Selected work"
-              title={<span id="work-title">Products and platforms I&apos;ve shipped</span>}
-              description="From AI-assisted marketplaces to community platforms, each one built end to end and running in production."
+              eyebrow="Work, sorted by tech stack"
+              title={<span id="work-title">Open a folder to see what I&apos;ve built with it</span>}
+              description={
+                <>
+                  Every project lives in the folder of the stack it&apos;s built on. Apps marked Faberon Group are products of{' '}
+                  <a href={site.company.url} target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
+                    the company I founded
+                  </a>
+                  .
+                </>
+              }
               action={
                 <Link href="/projects" className="btn btn-secondary">
                   All {projects.length} projects <ArrowRight aria-hidden="true" />
                 </Link>
               }
             />
-            <ul className={styles.workLead}>
-              {lead.map((p, i) => (
-                <Reveal as="li" key={p.id} delay={i * 80}>
-                  <ProjectCard project={p} large priority={i === 0} sizes="(min-width: 1200px) 580px, (min-width: 768px) 50vw, 100vw" />
-                </Reveal>
-              ))}
-            </ul>
-            {rest.length > 0 && (
-              <ul className={styles.workRest}>
-                {rest.map((p, i) => (
-                  <Reveal as="li" key={p.id} delay={i * 80}>
-                    <ProjectCard project={p} />
-                  </Reveal>
-                ))}
-              </ul>
-            )}
+            <StackShelf projects={projects} />
           </div>
         </section>
-
-        {/* Faberon products */}
-        {products.length > 0 && (
-          <section className={`section ${styles.products}`} aria-labelledby="products-title">
-            <div className="container">
-              <SectionHeader
-                eyebrow={site.company.name}
-                title={<span id="products-title">Apps I&apos;ve built as founder of Faberon Group</span>}
-                description="Faberon Group is the software company I founded in Lagos. These are our own products, designed, built and published by the team."
-                action={
-                  <a href={site.company.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                    faberongroups.com <ArrowUpRight aria-hidden="true" />
-                  </a>
-                }
-              />
-              <ul className={styles.productList}>
-                {products.map((p, i) => (
-                  <Reveal as="li" key={p.id} delay={i * 60} className={styles.product}>
-                    {p.iconUrl && (
-                      <Image src={p.iconUrl} alt="" width={56} height={56} className={styles.productIcon} />
-                    )}
-                    <div className={styles.productText}>
-                      <h3>
-                        <Link href={`/projects/${p.slug}`} className={styles.productLink}>
-                          {p.title}
-                        </Link>
-                      </h3>
-                      <p>{p.tagline}</p>
-                    </div>
-                    <StatusBadge status={p.status} />
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
 
         {/* Capabilities */}
         <section className="section" aria-labelledby="capabilities-title">

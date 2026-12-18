@@ -8,8 +8,8 @@ Built with Next.js 16 (App Router), React 19 and TypeScript, deployed on Vercel.
 
 | Route | What it shows |
 | --- | --- |
-| `/` | Hero, selected work, Faberon Group apps, capabilities, process |
-| `/projects` | Every project, filterable by area (`?category=mobile`) and searchable (`?q=flutter`) |
+| `/` | Hero, work sorted into tech stack folders, capabilities, process |
+| `/projects` | Every project sorted by tech stack: interactive folders, then a list grouped by stack (`#flutter`, `#react-native`, `#nextjs`, `#web`) |
 | `/projects/[slug]` | Case study for one project |
 | `/about` | Bio, experience and skills |
 | `/contact` | Contact form and direct channels |
@@ -19,7 +19,8 @@ Built with Next.js 16 (App Router), React 19 and TypeScript, deployed on Vercel.
 ## Content
 
 - **Projects** live in [`src/data/portfolio-data.json`](src/data/portfolio-data.json) when no database is configured, or in Postgres through the admin CMS when `DATABASE_URL` is set. Fields are typed in [`src/lib/projects.ts`](src/lib/projects.ts).
-  - `category` is one of `ai`, `mobile`, `fullstack`, `data`; `alsoIn` lists extra categories a project appears under.
+  - `stacks` files a project into tech stack folders (`flutter`, `react-native`, `nextjs`, `web`; see `STACKS`). When missing it is inferred from `technologies`.
+  - `category` is one of `ai`, `mobile`, `fullstack`, `data`; `alsoIn` lists extra categories.
   - `status` is `live`, `coming-soon` or `in-development`.
   - `todo` records facts still missing. It is never rendered.
 - **Site-wide copy** (name, years of experience, links, stats, capabilities) lives in [`src/lib/site.ts`](src/lib/site.ts).

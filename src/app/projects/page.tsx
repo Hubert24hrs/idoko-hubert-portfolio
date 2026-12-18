@@ -1,23 +1,23 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import ProjectsExplorer from '@/components/site/ProjectsExplorer';
 import ProjectCard from '@/components/site/ProjectCard';
 import SectionHeader from '@/components/site/SectionHeader';
-import { getProjects } from '@/lib/data-service';
+import StackShelf from '@/components/site/StackShelf';
+import { getProjects, groupProjectsByStack } from '@/lib/data-service';
 import { pageMetadata } from '@/lib/site';
 import styles from './projects.module.css';
 
 export const metadata: Metadata = pageMetadata({
     title: 'Work',
     description:
-        'Case studies of AI, mobile, web and data projects by Idoko Hubert, including the apps he built as founder of Faberon Group Technologies.',
+        'Projects by Idoko Hubert sorted by tech stack: Flutter, React Native, Next.js and classic web, including the apps he built as founder of Faberon Group Technologies.',
     path: '/projects',
 });
 
 export default async function ProjectsPage() {
     const projects = await getProjects(true);
+    const groups = groupProjectsByStack(projects);
 
     return (
         <>
@@ -26,23 +26,43 @@ export default async function ProjectsPage() {
                 <SectionHeader
                     as="h1"
                     eyebrow="Work"
-                    title="Things I've designed, built and shipped"
-                    description="Apps I built at Faberon Group, client platforms and open-source work. Filter by area or search by technology."
+                    title="Everything I've built, sorted by tech stack"
+                    description="Open a folder to fan out its projects, or scroll down for the full list. Every card opens a case study."
                 />
-                {/* Without JS (or before hydration) the full list still renders */}
-                <Suspense
-                    fallback={
-                        <ul className={styles.fallback}>
-                            {projects.map((p) => (
-                                <li key={p.id}>
-                                    <ProjectCard project={p} />
-                                </li>
-                            ))}
-                        </ul>
-                    }
-                >
-                    <ProjectsExplorer projects={projects} />
-                </Suspense>
+
+                <nav aria-label="Jump to a stack" className={styles.jump}>
+                    {groups.map(({ stack, projects: items }) => (
+                        <a key={stack.id} href={`#${stack.id}`} className={styles.chip}>
+                            <span className={styles.swatch} style={{ background: stack.accent }} aria-hidden="true" />
+                            {stack.label}
+                            <span className={styles.count}>{items.length}</span>
+                        </a>
+                    ))}
+                </nav>
+
+                <StackShelf projects={projects} headingLevel="h2" />
+
+                <div className={styles.list}>
+                    {groups.map(({ stack, projects: items }) => (
+                        <section key={stack.id} id={stack.id} className={styles.group} aria-labelledby={`${stack.id}-title`}>
+                            <div className={styles.groupHead}>
+                                <span className={styles.swatch} style={{ background: stack.accent }} aria-hidden="true" />
+                                <h2 id={`${stack.id}-title`}>{stack.label}</h2>
+                                <span className={styles.count}>
+                                    {items.length} {items.length === 1 ? 'project' : 'projects'}
+                                </span>
+                            </div>
+                            <p className={styles.groupDescription}>{stack.description}</p>
+                            <ul className={styles.grid}>
+                                {items.map((p) => (
+                                    <li key={p.id}>
+                                        <ProjectCard project={p} />
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    ))}
+                </div>
             </main>
             <Footer />
         </>

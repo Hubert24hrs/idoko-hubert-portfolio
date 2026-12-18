@@ -9,7 +9,7 @@ import ProjectCover from '@/components/site/ProjectCover';
 import Reveal from '@/components/site/Reveal';
 import RichText from '@/components/site/RichText';
 import StatusBadge from '@/components/site/StatusBadge';
-import { getProjectBySlug, getProjects } from '@/lib/data-service';
+import { STACKS, getProjectBySlug, getProjectStacks, getProjects } from '@/lib/data-service';
 import { SITE_URL, pageMetadata, site } from '@/lib/site';
 import styles from './case-study.module.css';
 
@@ -37,6 +37,8 @@ export default async function CaseStudyPage({ params }: Props) {
 
     const index = all.findIndex((p) => p.slug === project.slug);
     const next = all.length > 1 ? all[(index + 1) % all.length] : null;
+
+    const stacks = STACKS.filter((st) => getProjectStacks(project).includes(st.id));
 
     const playUrl = project.playStoreUrl || (isPlayStore(project.liveUrl) ? project.liveUrl : null);
     const webUrl = project.liveUrl && !isPlayStore(project.liveUrl) ? project.liveUrl : null;
@@ -178,6 +180,19 @@ export default async function CaseStudyPage({ params }: Props) {
                                         <a href={site.company.url} target="_blank" rel="noopener noreferrer">
                                             {project.company}
                                         </a>
+                                    </dd>
+                                </div>
+                            )}
+                            {stacks.length > 0 && (
+                                <div>
+                                    <dt>Stack</dt>
+                                    <dd>
+                                        {stacks.map((st, i) => (
+                                            <span key={st.id}>
+                                                {i > 0 && ', '}
+                                                <Link href={`/projects#${st.id}`}>{st.label}</Link>
+                                            </span>
+                                        ))}
                                     </dd>
                                 </div>
                             )}
