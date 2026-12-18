@@ -49,38 +49,80 @@ export const stats = [
     { value: '1', label: 'Software company founded' },
 ] as const;
 
+/** Skill groups, from the original Skills section plus the stacks used in the projects. Websites and mobile apps share one group. */
 export const capabilities = [
     {
         key: 'ai',
         title: 'AI & Machine Learning',
-        summary: 'Models trained on real data, deployed and monitored, plus LLM features with a person in charge of what matters.',
-        skills: ['Machine learning', 'Deep learning', 'NLP', 'Computer vision', 'Recommendation systems', 'MLOps', 'Model deployment & monitoring'],
+        summary: 'Models trained on real data, deployed and monitored, plus AI features with a person in charge of what matters.',
+        skills: [
+            'Machine Learning',
+            'Deep Learning',
+            'Model Training & Evaluation',
+            'Feature Engineering',
+            'Natural Language Processing (NLP)',
+            'Computer Vision',
+            'Recommendation Systems',
+            'MLOps',
+            'Model Deployment & Monitoring',
+        ],
     },
     {
         key: 'data',
-        title: 'Data Solutions',
+        title: 'Data Solutions Architecture',
         summary: 'Pipelines, warehouses and reporting, so the numbers come from one source you can trust.',
-        skills: ['Data engineering', 'ETL / ELT pipelines', 'SQL & NoSQL', 'Data warehousing', 'Big data processing', 'Business intelligence'],
+        skills: [
+            'Data Engineering',
+            'ETL / ELT Pipelines',
+            'Data Analytics',
+            'SQL & NoSQL Databases',
+            'Data Warehousing',
+            'Cloud Data Platforms',
+            'Big Data Processing',
+            'Business Intelligence',
+        ],
     },
     {
         key: 'fullstack',
-        title: 'Full-Stack Web',
-        summary: 'Frontend, backend and APIs for web products that are fast, secure and ready to grow.',
-        skills: ['Next.js & React', 'TypeScript', 'REST & GraphQL APIs', 'Postgres & Supabase', 'Auth & access control', 'System design'],
-    },
-    {
-        key: 'mobile',
-        title: 'Mobile Apps',
-        summary: 'iOS and Android apps, from first screen to the Google Play listing.',
-        skills: ['Flutter', 'React Native & Expo', 'Offline-first data', 'Push notifications', 'Play Store releases'],
+        title: 'Full-Stack Mobile & Web',
+        summary: 'Websites and mobile apps, frontend to backend, from the first screen to the Google Play listing.',
+        skills: [
+            'Frontend Development',
+            'Backend Development',
+            'RESTful & GraphQL APIs',
+            'Mobile App Development',
+            'Web Application Development',
+            'Authentication & Authorization',
+            'Scalable System Design',
+            'Next.js & React',
+            'TypeScript',
+            'Flutter',
+            'React Native & Expo',
+            'Postgres, Supabase & Firebase',
+            'Play Store Releases',
+        ],
     },
     {
         key: 'cloud',
         title: 'Cloud & DevOps',
-        summary: 'Infrastructure, CI/CD and monitoring on AWS, Azure or Google Cloud.',
-        skills: ['AWS, Azure, GCP', 'Docker', 'CI/CD pipelines', 'Terraform', 'Monitoring & performance'],
+        summary: 'Deployment, CI/CD and monitoring on AWS, Azure or Google Cloud.',
+        skills: [
+            'AWS, Azure, GCP',
+            'Docker & Containerization',
+            'CI/CD Pipelines',
+            'Cloud Deployment',
+            'System Monitoring',
+            'Performance Optimization',
+            'Terraform',
+        ],
     },
 ] as const;
+
+export type CapabilityKey = (typeof capabilities)[number]['key'];
+
+export function skillsFor(key: CapabilityKey): string[] {
+    return [...(capabilities.find((c) => c.key === key)?.skills ?? [])];
+}
 
 export const workProcess = [
     { title: 'Discover', body: 'Learn the problem, the users and the constraints, then agree the scope.' },
