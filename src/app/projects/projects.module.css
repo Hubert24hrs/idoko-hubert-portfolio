@@ -3,47 +3,6 @@
     padding-bottom: var(--space-2xl);
 }
 
-.jump {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    margin: -1rem 0 1.75rem;
-    padding-bottom: 0.25rem;
-    scrollbar-width: none;
-}
-
-.jump::-webkit-scrollbar {
-    display: none;
-}
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.5rem;
-    padding: 0 1rem;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    white-space: nowrap;
-    transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.chip:hover {
-    color: var(--text-primary);
-    border-color: var(--border-strong);
-}
-
-.swatch {
-    width: 0.625rem;
-    height: 0.625rem;
-    border-radius: 3px;
-    flex-shrink: 0;
-}
-
 .count {
     font-family: var(--font-mono);
     font-size: 0.75rem;

@@ -8,8 +8,8 @@ Built with Next.js 16 (App Router), React 19 and TypeScript, deployed on Vercel.
 
 | Route | What it shows |
 | --- | --- |
-| `/` | Hero, work sorted into tech stack folders, capabilities, process |
-| `/projects` | Every project sorted by tech stack: interactive folders, then a list grouped by stack (`#flutter`, `#react-native`, `#nextjs`, `#web`) |
+| `/` | Hero, work folders (AI and machine learning, Data, Full-stack, Cloud and DevOps), process |
+| `/projects` | Folders for each area with projects; click one to see all its projects. Then a list per area (`#ai`, `#fullstack`) |
 | `/projects/[slug]` | Case study for one project |
 | `/about` | Bio, experience and skills |
 | `/contact` | Contact form and direct channels |
@@ -19,7 +19,7 @@ Built with Next.js 16 (App Router), React 19 and TypeScript, deployed on Vercel.
 ## Content
 
 - **Projects** live in [`src/data/portfolio-data.json`](src/data/portfolio-data.json) when no database is configured, or in Postgres through the admin CMS when `DATABASE_URL` is set. Fields are typed in [`src/lib/projects.ts`](src/lib/projects.ts).
-  - `stacks` files a project into tech stack folders (`flutter`, `react-native`, `nextjs`, `web`; see `STACKS`). When missing it is inferred from `technologies`.
+  - Folders come from `AREAS` in `src/lib/projects.ts`. A project is filed by its `category` and `alsoIn`; `mobile` and `fullstack` both go in Full-stack.
   - `category` is one of `ai`, `mobile`, `fullstack`, `data`; `alsoIn` lists extra categories.
   - `status` is `live`, `coming-soon` or `in-development`.
   - `todo` records facts still missing. It is never rendered.

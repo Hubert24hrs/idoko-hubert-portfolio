@@ -3,69 +3,75 @@
  */
 
 export type ProjectCategory = 'ai' | 'data' | 'fullstack' | 'mobile';
-export type StackId = 'flutter' | 'react-native' | 'nextjs' | 'web';
+export type AreaId = 'ai' | 'data' | 'fullstack' | 'cloud';
 
-export interface Stack {
-    id: StackId;
+export interface Area {
+    id: AreaId;
+    /** Name on the folder */
+    short: string;
+    /** Heading under the folder */
     label: string;
-    folderName: string;
     description: string;
-    // Tint for the folder tab
-    accent: string;
+    skills: string[];
+    /** Colours for the abstract art on the back of the folder */
+    art: [string, string, string];
 }
 
-/** Tech stack folders, in display order. */
-export const STACKS: Stack[] = [
+/** Work areas, shown as folders. Websites and mobile apps both live under Full-stack. */
+export const AREAS: Area[] = [
     {
-        id: 'flutter',
-        label: 'Flutter & Dart',
-        folderName: 'Flutter.apps',
-        description: 'Cross-platform mobile apps from one Dart codebase, published on Google Play.',
-        accent: '#54c5f8',
+        id: 'ai',
+        short: 'Machine learning',
+        label: 'AI and machine learning',
+        description: 'Models and AI features inside real products: vision, language and assistants.',
+        skills: ['Machine learning', 'Deep learning', 'NLP', 'Computer vision', 'Recommendation systems', 'MLOps', 'Model deployment & monitoring'],
+        art: ['#6d7cff', '#f0c36b', '#121a3d'],
     },
     {
-        id: 'react-native',
-        label: 'React Native & Expo',
-        folderName: 'ReactNative.apps',
-        description: 'Native mobile apps written in TypeScript with React Native and Expo.',
-        accent: '#61dafb',
+        id: 'data',
+        short: 'Data solutions',
+        label: 'Data solutions',
+        description: 'Pipelines, warehouses and dashboards your team can trust.',
+        skills: ['Data engineering', 'ETL / ELT pipelines', 'SQL & NoSQL', 'Data warehousing', 'Big data processing', 'Business intelligence'],
+        art: ['#3fb8c9', '#f3e3b5', '#0f2233'],
     },
     {
-        id: 'nextjs',
-        label: 'Next.js & React',
-        folderName: 'NextJS.web',
-        description: 'Full-stack web platforms on Next.js, with Supabase or Postgres behind them.',
-        accent: '#a3a8ff',
+        id: 'fullstack',
+        short: 'Full-stack',
+        label: 'Full-stack development',
+        description: 'Websites and mobile apps, frontend to backend, built to grow with their users.',
+        skills: ['Next.js & React', 'Flutter', 'React Native & Expo', 'TypeScript', 'REST & GraphQL APIs', 'Postgres, Supabase & Firebase', 'Auth & access control', 'Play Store releases'],
+        art: ['#8a6bff', '#ffb35c', '#1a1338'],
     },
     {
-        id: 'web',
-        label: 'PHP & JavaScript',
-        folderName: 'Classic.web',
-        description: 'Fast, framework-free websites in HTML, CSS and JavaScript, backed by PHP and MySQL or Firebase.',
-        accent: '#f7b955',
+        id: 'cloud',
+        short: 'Cloud & DevOps',
+        label: 'Cloud and DevOps',
+        description: 'Deployment, CI/CD and monitoring on AWS, Azure or GCP.',
+        skills: ['AWS, Azure, GCP', 'Docker', 'CI/CD pipelines', 'Terraform', 'Monitoring & performance'],
+        art: ['#4f8cff', '#e9d29a', '#0e1a33'],
     },
 ];
 
-const has = (techs: string[], ...names: string[]) =>
-    techs.some((t) => names.some((n) => t.toLowerCase() === n.toLowerCase()));
-
-/** The stack folders a project belongs in: explicit `stacks`, or inferred from its technologies. */
-export function getProjectStacks(project: Pick<Project, 'stacks' | 'technologies'>): StackId[] {
-    if (project.stacks?.length) return project.stacks;
-    const t = project.technologies || [];
-    if (has(t, 'Flutter')) return ['flutter'];
-    if (has(t, 'React Native', 'Expo')) return ['react-native'];
-    if (has(t, 'Next.js')) return ['nextjs'];
-    if (has(t, 'PHP', 'JavaScript', 'HTML5')) return ['web'];
-    return [];
+/** The areas a project is filed under. Mobile apps count as full-stack. */
+export function getProjectAreas(project: Pick<Project, 'category' | 'alsoIn'>): AreaId[] {
+    const all = [project.category, ...(project.alsoIn || [])];
+    const areas: AreaId[] = [];
+    if (all.includes('ai')) areas.push('ai');
+    if (all.includes('data')) areas.push('data');
+    if (all.includes('fullstack') || all.includes('mobile')) areas.push('fullstack');
+    return areas;
 }
 
-/** Stacks that have at least one project, each with its projects in display order. */
-export function groupProjectsByStack<T extends Pick<Project, 'stacks' | 'technologies'>>(projects: T[]) {
-    return STACKS.map((stack) => ({
-        stack,
-        projects: projects.filter((p) => getProjectStacks(p).includes(stack.id)),
-    })).filter((g) => g.projects.length > 0);
+/** Every area with its projects in display order; pass `includeEmpty` to keep areas with none. */
+export function groupProjectsByArea<T extends Pick<Project, 'category' | 'alsoIn'>>(
+    projects: T[],
+    { includeEmpty = false }: { includeEmpty?: boolean } = {},
+) {
+    return AREAS.map((area) => ({
+        area,
+        projects: projects.filter((p) => getProjectAreas(p).includes(area.id)),
+    })).filter((g) => includeEmpty || g.projects.length > 0);
 }
 
 export type ProjectStatus = 'live' | 'in-development' | 'coming-soon';
@@ -103,8 +109,6 @@ export interface Project {
     categoryLabel: string;
     // Other categories the project also shows up under when filtering
     alsoIn?: ProjectCategory[];
-    // Tech stack folders the project is filed under (see STACKS); derived from technologies when missing
-    stacks?: StackId[];
     technologies: string[];
     imageUrl?: string;
     imageAlt?: string;

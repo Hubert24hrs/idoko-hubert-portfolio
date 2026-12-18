@@ -103,10 +103,7 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 1,
-      "stacks": [
-        "flutter"
-      ]
+      "order": 1
     },
     {
       "id": "proj-ezike-oba",
@@ -187,11 +184,7 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 2,
-      "stacks": [
-        "nextjs",
-        "react-native"
-      ]
+      "order": 2
     },
     {
       "id": "proj-grocery-companion",
@@ -240,10 +233,7 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 3,
-      "stacks": [
-        "react-native"
-      ]
+      "order": 3
     },
     {
       "id": "proj-food-omniscan",
@@ -299,9 +289,6 @@
       "featured": true,
       "published": true,
       "order": 4,
-      "stacks": [
-        "flutter"
-      ],
       "alsoIn": [
         "ai"
       ],
@@ -355,9 +342,6 @@
       "featured": false,
       "published": true,
       "order": 5,
-      "stacks": [
-        "flutter"
-      ],
       "solution": "A Flutter app that keeps medication schedules and dose history in an on-device SQLite database, fires reminders with local notifications and turns adherence into PDF reports you can share with a doctor.",
       "githubUrl": "https://github.com/Hubert24hrs/DoseTime"
     },
@@ -385,10 +369,7 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 6,
-      "stacks": [
-        "web"
-      ]
+      "order": 6
     },
     {
       "id": "proj-ags-events",
@@ -413,10 +394,7 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 7,
-      "stacks": [
-        "web"
-      ]
+      "order": 7
     },
     {
       "id": "proj-portfolio-website",
@@ -448,10 +426,7 @@
       "metrics": {},
       "featured": false,
       "published": true,
-      "order": 8,
-      "stacks": [
-        "nextjs"
-      ]
+      "order": 8
     }
   ],
   "certifications": [],
@@ -462,7 +437,7 @@
     "heroSubtitle": "AI & ML Engineer | End-to-End Data Solutions Architect | Full-Stack Mobile & Web Developer",
     "aboutContent": "I design and deploy end-to-end AI and data-driven solutions by integrating machine learning, advanced analytics, and full-stack mobile and web development to build scalable, production-ready systems. With over 8 years of hands-on experience, I transform complex data into actionable insights and develop intelligent applications that deliver measurable impact.\n\nI excel in solution architecture, data pipeline optimization, cloud-native development, API integration, and deploying AI models in real-world environments. My work combines technical depth with product-focused thinking, enabling me to build reliable, high-impact solutions that align with business goals and scale globally, setting me apart in a competitive field.",
     "resumeUrl": "/resume.pdf",
-    "linkedinUrl": "https://www.linkedin.com/in/hubert-idoko-47b817342",
+    "linkedinUrl": "https://www.linkedin.com/in/hubert-idoko-3b3901455",
     "githubUrl": "https://github.com/Hubert24hrs",
     "twitterUrl": "",
     "kaggleUrl": "",
