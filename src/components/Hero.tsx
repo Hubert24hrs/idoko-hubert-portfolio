@@ -32,7 +32,7 @@ export default function Hero() {
                         <div className={styles.heroBio}>
                             <p>
                                 I build intelligent, scalable systems that bridge machine learning, advanced analytics,
-                                and full-stack development. With over three years of experience, I specialize in
+                                and full-stack development. With over 8 years of experience, I specialize in
                                 transforming complex data into production-ready applications that drive real business value.
                             </p>
                             <p>
@@ -57,7 +57,7 @@ export default function Hero() {
 
                         <div className={styles.heroStats}>
                             <div className={styles.stat}>
-                                <span className={styles.statValue}>3+</span>
+                                <span className={styles.statValue}>8+</span>
                                 <span className={styles.statLabel}>Years Experience</span>
                             </div>
                             <div className={styles.stat}>

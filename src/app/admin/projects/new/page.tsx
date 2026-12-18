@@ -209,6 +209,7 @@ export default function AddProjectPage() {
                                 <option value="ai">AI & Machine Learning</option>
                                 <option value="data">Data Solutions</option>
                                 <option value="fullstack">Full-Stack Mobile & Web Development</option>
+                                <option value="mobile">Mobile Apps</option>
                             </select>
                         </div>
 

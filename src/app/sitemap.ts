@@ -1,57 +1,35 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { getPosts, getProjects } from '@/lib/data-service';
+import { absoluteUrl } from '@/lib/site';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://idokohubert.com';
-    const currentDate = new Date().toISOString();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const now = new Date();
 
-    // Core pages
-    const staticPages = [
-        {
-            url: baseUrl,
-            lastModified: currentDate,
-            changeFrequency: 'weekly' as const,
-            priority: 1.0,
-        },
-        {
-            url: `${baseUrl}/#about`,
-            lastModified: currentDate,
-            changeFrequency: 'monthly' as const,
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/#skills`,
-            lastModified: currentDate,
-            changeFrequency: 'monthly' as const,
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/#projects`,
-            lastModified: currentDate,
-            changeFrequency: 'weekly' as const,
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/#certifications`,
-            lastModified: currentDate,
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/#contact`,
-            lastModified: currentDate,
-            changeFrequency: 'yearly' as const,
-            priority: 0.6,
-        },
+    const pages: MetadataRoute.Sitemap = [
+        { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
+        { url: absoluteUrl('/projects'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+        { url: absoluteUrl('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+        { url: absoluteUrl('/contact'), lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+        { url: absoluteUrl('/blog'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+        { url: absoluteUrl('/privacy'), lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
     ];
 
-    // TODO: Add dynamic project pages when individual project routes are added
-    // const projects = await getProjects();
-    // const projectPages = projects.map(project => ({
-    //   url: `${baseUrl}/projects/${project.slug}`,
-    //   lastModified: project.updatedAt,
-    //   changeFrequency: 'monthly' as const,
-    //   priority: 0.8,
-    // }));
+    const projects = await getProjects(true).catch(() => []);
+    const projectPages: MetadataRoute.Sitemap = projects.map((p) => ({
+        url: absoluteUrl(`/projects/${p.slug}`),
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.8,
+    }));
 
-    return [...staticPages];
+    // Blog posts need the database; skip them quietly when it is not configured
+    const posts = await getPosts(true).catch(() => []);
+    const postPages: MetadataRoute.Sitemap = posts.map((post) => ({
+        url: absoluteUrl(`/blog/${post.slug}`),
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.5,
+    }));
+
+    return [...pages, ...projectPages, ...postPages];
 }

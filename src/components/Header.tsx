@@ -1,106 +1,126 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { PremiumToggle } from './PremiumToggle';
+import { usePathname } from 'next/navigation';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { navItems, site } from '@/lib/site';
 import styles from './Header.module.css';
 
-const navItems = [
-    { label: 'About', href: '/#about' },
-    { label: 'Skills', href: '/#skills' },
-    { label: 'Projects', href: '/#projects' },
-    { label: 'Certifications', href: '/#certifications' },
-    { label: 'Testimonials', href: '/#testimonials' },
-    { label: 'Contact', href: '/#contact' },
-    { label: 'Blog', href: '/blog' },
-];
+type Theme = 'light' | 'dark';
 
-export default function Header() {
-    const [theme, setTheme] = useState<'light' | 'dark'>('dark');
-    const [mounted, setMounted] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-    useEffect(() => {
-        // Check for saved theme, default to 'dark' if none found
-        const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-        const initialTheme = savedTheme || 'dark';
-
-        setTheme(initialTheme);
-        document.documentElement.setAttribute('data-theme', initialTheme);
-        setMounted(true);
-    }, []);
-
-    const handleToggleChange = (isDark: boolean) => {
-        const newTheme = isDark ? 'dark' : 'light';
-        setTheme(newTheme);
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
+function ThemeToggle() {
+    const toggle = () => {
+        // The inline script in layout.tsx applied the saved theme before paint, so the DOM is the source of truth
+        const root = document.documentElement;
+        const next: Theme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try {
+            localStorage.setItem('theme', next);
+        } catch {
+            // Storage can be unavailable (private mode); the toggle still works for this visit
+        }
     };
 
-    const closeMobileMenu = () => setMobileMenuOpen(false);
+    return (
+        <button type="button" className={styles.iconButton} onClick={toggle} aria-label="Toggle light and dark theme" title="Toggle theme">
+            {/* CSS shows the icon for the theme you would switch to, so it is right before hydration */}
+            <Sun className={styles.sun} aria-hidden="true" />
+            <Moon className={styles.moon} aria-hidden="true" />
+        </button>
+    );
+}
+
+export default function Header() {
+    const pathname = usePathname();
+    const [open, setOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 8);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+        document.addEventListener('keydown', onKey);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = '';
+        };
+    }, [open]);
+
+    const isActive = (href: string) => pathname === href || pathname?.startsWith(`${href}/`);
 
     return (
-        <header className={styles.header} role="banner">
-            <div className={styles.headerContainer}>
-                <Link href="/" className={styles.logo} aria-label="Idoko Hubert - Home">
-                    IH<span style={{ opacity: 0.7 }}>.dev</span>
+        <header className={`${styles.header} ${scrolled || open ? styles.scrolled : ''}`}>
+            <div className={`container ${styles.inner}`}>
+                <Link href="/" onClick={() => setOpen(false)} className={styles.brand} aria-label={`${site.name}, home`}>
+                    <span className={styles.mark} aria-hidden="true">
+                        {site.shortName}
+                    </span>
+                    <span className={styles.brandName}>{site.name}</span>
                 </Link>
 
-                <nav className={styles.nav} role="navigation" aria-label="Main navigation">
-                    <ul className={styles.navLinks}>
+                <nav className={styles.nav} aria-label="Main">
+                    <ul className={styles.navList}>
                         {navItems.map((item) => (
                             <li key={item.href}>
-                                <Link href={item.href} className={styles.navLink}>
+                                <Link
+                                    href={item.href}
+                                    className={styles.navLink}
+                                    aria-current={isActive(item.href) ? 'page' : undefined}
+                                >
                                     {item.label}
                                 </Link>
                             </li>
                         ))}
                     </ul>
-
-                    {mounted && (
-                        <div className={styles.toggleWrapper}>
-                            <PremiumToggle
-                                defaultChecked={theme === 'dark'}
-                                onChange={handleToggleChange}
-                            />
-                        </div>
-                    )}
-
-                    <button
-                        className={styles.mobileMenuBtn}
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        aria-label="Toggle mobile menu"
-                        aria-expanded={mobileMenuOpen}
-                    >
-                        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
                 </nav>
+
+                <div className={styles.actions}>
+                    <ThemeToggle />
+                    <Link href="/contact" className={`btn btn-primary ${styles.cta}`}>
+                        Hire me <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                    <button
+                        type="button"
+                        className={`${styles.iconButton} ${styles.menuButton}`}
+                        onClick={() => setOpen((v) => !v)}
+                        aria-expanded={open}
+                        aria-controls="mobile-menu"
+                        aria-label={open ? 'Close menu' : 'Open menu'}
+                    >
+                        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                    </button>
+                </div>
             </div>
 
-            {/* Mobile Navigation */}
-            {mobileMenuOpen && (
-                <nav className={styles.mobileNav} role="navigation" aria-label="Mobile navigation">
-                    {navItems.map((item) => (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            className={styles.navLink}
-                            onClick={closeMobileMenu}
-                        >
-                            {item.label}
-                        </Link>
-                    ))}
-                    {mounted && (
-                        <div className={styles.mobileToggleWrapper}>
-                            <PremiumToggle
-                                defaultChecked={theme === 'dark'}
-                                onChange={handleToggleChange}
-                            />
-                        </div>
-                    )}
+            <div id="mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ''}`} hidden={!open}>
+                <nav aria-label="Mobile" className="container">
+                    <ul className={styles.mobileList}>
+                        {[{ label: 'Home', href: '/' }, ...navItems].map((item) => (
+                            <li key={item.href}>
+                                <Link
+                                    href={item.href}
+                                    onClick={() => setOpen(false)}
+                                    className={styles.mobileLink}
+                                    aria-current={pathname === item.href ? 'page' : undefined}
+                                >
+                                    {item.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                    <Link href="/contact" onClick={() => setOpen(false)} className={`btn btn-primary ${styles.mobileCta}`}>
+                        Start a project <ArrowUpRight aria-hidden="true" />
+                    </Link>
                 </nav>
-            )}
+            </div>
         </header>
     );
 }

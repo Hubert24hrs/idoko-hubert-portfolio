@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
       },
+      {
+        // App icons and screenshots published on the Faberon Group site
+        protocol: 'https',
+        hostname: 'faberongroups.com',
+        pathname: '/work/**',
+      },
     ],
   },
   async headers() {
