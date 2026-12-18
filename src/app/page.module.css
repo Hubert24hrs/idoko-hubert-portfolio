@@ -238,8 +238,9 @@
 }
 
 .companyCard {
-    left: -0.75rem;
-    top: 1.5rem;
+    left: -1rem;
+    top: -1.25rem;
+    max-width: calc(100% + 1rem);
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -284,6 +285,37 @@
     .appsCard,
     .companyCard {
         animation: none;
+    }
+}
+
+/* On phones the company card sits under the photo so it never covers the face */
+@media (max-width: 639px) {
+    .companyCard {
+        position: static;
+        display: flex;
+        max-width: none;
+        margin-top: 0.75rem;
+        animation: none;
+    }
+
+    .visual {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0;
+    }
+
+    .appsCard {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 0.75rem;
+        animation: none;
+    }
+
+    .appsCard .appsList {
+        margin-top: 0;
     }
 }
 

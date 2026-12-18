@@ -11,7 +11,7 @@ import styles from './projects.module.css';
 export const metadata: Metadata = pageMetadata({
     title: 'Work',
     description:
-        'Projects by Idoko Hubert in AI and machine learning and full-stack development: websites and mobile apps, including the apps he built as founder of Faberon Group Technologies.',
+        'Projects by Idoko Hubert in AI and machine learning and full-stack development: websites and mobile apps, including the apps he built as founder of Faberon Groups Technologies Limited.',
     path: '/projects',
 });
 

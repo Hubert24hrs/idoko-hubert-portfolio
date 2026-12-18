@@ -1,6 +1,6 @@
 # idokohubert.com
 
-Portfolio of Idoko Hubert: AI & ML engineer, full-stack developer and founder of Faberon Group Technologies.
+Portfolio of Idoko Hubert: AI & ML engineer, full-stack developer and founder of Faberon Groups Technologies Limited.
 
 Built with Next.js 16 (App Router), React 19 and TypeScript, deployed on Vercel.
 

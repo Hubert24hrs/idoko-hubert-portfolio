@@ -17,7 +17,7 @@ const heading = Space_Grotesk({
   variable: '--font-heading',
 });
 
-const description = `${site.name} is an AI & ML engineer, full-stack developer and founder of Faberon Group Technologies, with ${site.yearsExperience} of experience building machine learning systems, data pipelines, web platforms and mobile apps.`;
+const description = `${site.name} is an AI & ML engineer, full-stack developer and founder of Faberon Groups Technologies Limited, with ${site.yearsExperience} of experience building machine learning systems, data pipelines, web platforms and mobile apps.`;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     'Data Engineer',
     'Next.js Developer',
     'Flutter Developer',
-    'Faberon Group Technologies',
+    'Faberon Groups Technologies Limited',
     'Software Engineer Nigeria',
   ],
   authors: [{ name: site.name, url: SITE_URL }],

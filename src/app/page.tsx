@@ -138,7 +138,7 @@ export default async function Home() {
               title={<span id="work-title">Open a folder to see the work inside</span>}
               description={
                 <>
-                  Websites and mobile apps live in Full-stack. Apps marked Faberon Group are products of{' '}
+                  Websites and mobile apps live in Full-stack. Apps marked Faberon Groups Technologies Limited are products of{' '}
                   <a href={site.company.url} target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
                     the company I founded
                   </a>

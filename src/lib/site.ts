@@ -14,17 +14,23 @@ export const site = {
     role: 'AI & ML Engineer · Full-Stack Developer',
     headline: 'I build AI systems and software that ship.',
     summary:
-        'AI & ML engineer, full-stack developer and founder of Faberon Group Technologies. For over 8 years I have turned data and ideas into production software, from machine learning pipelines to apps people use every day.',
+        'AI & ML engineer, full-stack developer and founder of Faberon Groups Technologies Limited. For over 8 years I have turned data and ideas into production software, from machine learning pipelines to apps people use every day.',
     yearsExperience: 'over 8 years',
     yearsExperienceShort: '8+',
     location: 'Lagos, Nigeria',
     email: 'hubert@idokohubert.com',
     phone: '+2348111605155',
+    whatsapp: {
+        number: '+234 703 028 8378',
+        // wa.me wants the number without + or spaces; the text pre-fills the first message
+        url: `https://wa.me/2347030288378?text=${encodeURIComponent("Hi Hubert, I'd like to talk about a project.")}`,
+    },
     // Drives the "Available for new projects" badge
     availableForWork: true,
     company: {
-        name: 'Faberon Group Technologies Limited',
-        shortName: 'Faberon Group',
+        name: 'Faberon Groups Technologies Limited',
+        // The full registered name is used everywhere it is shown
+        shortName: 'Faberon Groups Technologies Limited',
         role: 'Founder',
         url: 'https://faberongroups.com',
     },
@@ -89,7 +95,7 @@ export const reasons = [
     },
     {
         title: 'A founder who thinks about the business',
-        body: 'I run Faberon Group and build our own products, so I weigh every feature against cost, time and what users need.',
+        body: 'I run Faberon Groups Technologies Limited and build our own products, so I weigh every feature against cost, time and what users need.',
     },
     {
         title: 'Working hours that overlap',

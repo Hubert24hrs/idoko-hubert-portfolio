@@ -53,6 +53,72 @@
     white-space: normal;
 }
 
+/* WhatsApp green, darkened enough for white text */
+.whatsappBtn {
+    background: #0f7a41;
+    color: #fff;
+    box-shadow: 0 10px 30px -14px #0f7a41;
+}
+
+.whatsappBtn:hover {
+    background: #0b6334;
+    transform: translateY(-1px);
+}
+
+/* Floating chat button on every public page */
+.whatsappFloat {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1.1rem 0 0.95rem;
+    border-radius: var(--radius-full);
+    background: #0f7a41;
+    color: #fff;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    box-shadow: 0 12px 30px -10px rgba(15, 122, 65, 0.7), 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.whatsappFloat:hover {
+    background: #0b6334;
+    transform: translateY(-2px);
+}
+
+.whatsappFloat:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #0f7a41;
+}
+
+.whatsappFloat svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+/* Icon only on small screens, so it never covers content */
+@media (max-width: 639px) {
+    .whatsappFloat {
+        width: 3.25rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .whatsappLabel {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
 .grid {
     display: grid;
     gap: 2rem;
