@@ -1,3 +1,5 @@
+import { skillsFor } from '@/lib/site';
+
 /**
  * Project types and category helpers. No server imports, so client components can use them.
  */
@@ -24,7 +26,7 @@ export const AREAS: Area[] = [
         short: 'Machine learning',
         label: 'AI and machine learning',
         description: 'Models and AI features inside real products: vision, language and assistants.',
-        skills: ['Machine learning', 'Deep learning', 'NLP', 'Computer vision', 'Recommendation systems', 'MLOps', 'Model deployment & monitoring'],
+        skills: skillsFor('ai'),
         art: ['#6d7cff', '#f0c36b', '#121a3d'],
     },
     {
@@ -32,7 +34,7 @@ export const AREAS: Area[] = [
         short: 'Data solutions',
         label: 'Data solutions',
         description: 'Pipelines, warehouses and dashboards your team can trust.',
-        skills: ['Data engineering', 'ETL / ELT pipelines', 'SQL & NoSQL', 'Data warehousing', 'Big data processing', 'Business intelligence'],
+        skills: skillsFor('data'),
         art: ['#3fb8c9', '#f3e3b5', '#0f2233'],
     },
     {
@@ -40,7 +42,7 @@ export const AREAS: Area[] = [
         short: 'Full-stack',
         label: 'Full-stack development',
         description: 'Websites and mobile apps, frontend to backend, built to grow with their users.',
-        skills: ['Next.js & React', 'Flutter', 'React Native & Expo', 'TypeScript', 'REST & GraphQL APIs', 'Postgres, Supabase & Firebase', 'Auth & access control', 'Play Store releases'],
+        skills: skillsFor('fullstack'),
         art: ['#8a6bff', '#ffb35c', '#1a1338'],
     },
     {
@@ -48,7 +50,7 @@ export const AREAS: Area[] = [
         short: 'Cloud & DevOps',
         label: 'Cloud and DevOps',
         description: 'Deployment, CI/CD and monitoring on AWS, Azure or GCP.',
-        skills: ['AWS, Azure, GCP', 'Docker', 'CI/CD pipelines', 'Terraform', 'Monitoring & performance'],
+        skills: skillsFor('cloud'),
         art: ['#4f8cff', '#e9d29a', '#0e1a33'],
     },
 ];

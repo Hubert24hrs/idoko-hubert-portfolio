@@ -200,6 +200,11 @@
     color: var(--text-primary);
 }
 
+.skillsSection {
+    background: var(--background-secondary);
+    border-block: 1px solid var(--border-light);
+}
+
 .inlineLink {
     color: var(--text-primary);
     text-decoration: underline;

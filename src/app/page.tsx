@@ -7,6 +7,7 @@ import Certifications from '@/components/Certifications';
 import Testimonials from '@/components/Testimonials';
 import Reveal from '@/components/site/Reveal';
 import SectionHeader from '@/components/site/SectionHeader';
+import SkillsGrid from '@/components/site/SkillsGrid';
 import AreaFolders from '@/components/site/AreaFolders';
 import { getCertifications, getProjects, getTestimonials, groupProjectsByArea } from '@/lib/data-service';
 import { site, stats, workProcess } from '@/lib/site';
@@ -118,6 +119,18 @@ export default async function Home() {
               }
             />
             <AreaFolders groups={groupProjectsByArea(projects, { includeEmpty: true })} />
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section className={`section ${styles.skillsSection}`} aria-labelledby="skills-title">
+          <div className="container">
+            <SectionHeader
+              eyebrow="Skills & expertise"
+              title={<span id="skills-title">A toolkit across AI, data, product and cloud</span>}
+              description="Everything needed to take an idea from a model or a sketch to software people use every day."
+            />
+            <SkillsGrid />
           </div>
         </section>
 

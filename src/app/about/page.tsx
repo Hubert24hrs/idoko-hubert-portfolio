@@ -7,8 +7,9 @@ import Footer from '@/components/Footer';
 import Reveal from '@/components/site/Reveal';
 import RichText from '@/components/site/RichText';
 import SectionHeader from '@/components/site/SectionHeader';
+import SkillsGrid from '@/components/site/SkillsGrid';
 import { getProjects, getSettings } from '@/lib/data-service';
-import { capabilities, pageMetadata, site, workProcess } from '@/lib/site';
+import { pageMetadata, site, workProcess } from '@/lib/site';
 import styles from './about.module.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -103,21 +104,8 @@ export default async function AboutPage() {
 
                 <section className={`section ${styles.skillsSection}`} aria-labelledby="skills-title">
                     <div className="container">
-                        <SectionHeader eyebrow="Skills" title={<span id="skills-title">What I work with</span>} />
-                        <div className={styles.skills}>
-                            {capabilities.map((c) => (
-                                <div key={c.key} className={styles.skillGroup}>
-                                    <h3>{c.title}</h3>
-                                    <ul>
-                                        {c.skills.map((s) => (
-                                            <li key={s} className="tag">
-                                                {s}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </div>
+                        <SectionHeader eyebrow="Skills" title={<span id="skills-title">Skills & expertise</span>} />
+                        <SkillsGrid />
                     </div>
                 </section>
 
