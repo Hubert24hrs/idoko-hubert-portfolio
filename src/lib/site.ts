@@ -30,7 +30,7 @@ export const site = {
     },
     links: {
         github: 'https://github.com/Hubert24hrs',
-        linkedin: 'https://www.linkedin.com/in/hubert-idoko-47b817342',
+        linkedin: 'https://www.linkedin.com/in/hubert-idoko-3b3901455',
         faberon: 'https://faberongroups.com',
     },
 } as const;

@@ -1,20 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Brain, Cloud, Database, Github, Layers, Linkedin, Smartphone } from 'lucide-react';
+import { ArrowRight, Github, Linkedin } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Certifications from '@/components/Certifications';
 import Testimonials from '@/components/Testimonials';
 import Reveal from '@/components/site/Reveal';
 import SectionHeader from '@/components/site/SectionHeader';
-import StackShelf from '@/components/site/StackShelf';
-import { getCertifications, getProjects, getTestimonials } from '@/lib/data-service';
-import { capabilities, site, stats, workProcess } from '@/lib/site';
+import AreaFolders from '@/components/site/AreaFolders';
+import { getCertifications, getProjects, getTestimonials, groupProjectsByArea } from '@/lib/data-service';
+import { site, stats, workProcess } from '@/lib/site';
 import styles from './page.module.css';
 
 export const metadata = { openGraph: { url: '/' } };
-
-const capabilityIcons = { ai: Brain, data: Database, fullstack: Layers, mobile: Smartphone, cloud: Cloud } as const;
 
 export default async function Home() {
   const [projects, certifications, testimonials] = await Promise.all([
@@ -96,15 +94,17 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Work, filed by tech stack */}
+        {/* Work, filed by area */}
         <section className="section" aria-labelledby="work-title">
           <div className="container">
             <SectionHeader
-              eyebrow="Work, sorted by tech stack"
-              title={<span id="work-title">Open a folder to see what I&apos;ve built with it</span>}
+              eyebrow="What I do"
+              title={<span id="work-title">Open a folder to see the work inside</span>}
               description={
                 <>
-                  Every project lives in the folder of the stack it&apos;s built on. Apps marked Faberon Group are products of{' '}
+                  {site.yearsExperience.charAt(0).toUpperCase()}
+                  {site.yearsExperience.slice(1)} across AI, data, web, mobile and the cloud underneath them. Apps marked
+                  Faberon Group are products of{' '}
                   <a href={site.company.url} target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
                     the company I founded
                   </a>
@@ -117,39 +117,7 @@ export default async function Home() {
                 </Link>
               }
             />
-            <StackShelf projects={projects} />
-          </div>
-        </section>
-
-        {/* Capabilities */}
-        <section className="section" aria-labelledby="capabilities-title">
-          <div className="container">
-            <SectionHeader
-              eyebrow="What I do"
-              title={<span id="capabilities-title">One engineer across the whole stack</span>}
-              description={`${site.yearsExperience.charAt(0).toUpperCase()}${site.yearsExperience.slice(1)} of work across AI, data, web, mobile and the cloud underneath them.`}
-            />
-            <ul className={styles.bento}>
-              {capabilities.map((c, i) => {
-                const Icon = capabilityIcons[c.key];
-                return (
-                  <Reveal as="li" key={c.key} delay={i * 60} className={styles.capability}>
-                    <span className={styles.capabilityIcon} aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <h3>{c.title}</h3>
-                    <p>{c.summary}</p>
-                    <ul className={styles.skillList} aria-label={`${c.title} skills`}>
-                      {c.skills.map((s) => (
-                        <li key={s} className="tag">
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                );
-              })}
-            </ul>
+            <AreaFolders groups={groupProjectsByArea(projects, { includeEmpty: true })} />
           </div>
         </section>
 
