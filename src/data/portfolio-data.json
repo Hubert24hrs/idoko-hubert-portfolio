@@ -7,7 +7,10 @@
       "tagline": "A city's errands, one tap away",
       "description": "An on-demand errands marketplace for Nigerian cities. Customers post a job, verified providers nearby send offers, and the work is tracked until it is done. Live on Google Play.",
       "category": "mobile",
-      "alsoIn": ["ai", "fullstack"],
+      "alsoIn": [
+        "ai",
+        "fullstack"
+      ],
       "status": "live",
       "role": "Founder · Faberon Group Technologies",
       "company": "Faberon Group Technologies Limited",
@@ -25,28 +28,73 @@
       "challenge": "Getting everyday things done in a busy city eats hours: the grocery run, the parcel across town, the queue at the bank. Help exists, but finding someone you can trust, agreeing a fair price and knowing the job is really done usually means phone calls, guesswork and risk. The brief was a marketplace that makes hiring a stranger for an errand feel as safe and simple as ordering a ride, for both sides of the deal.",
       "solution": "Suskii is a single Flutter app with two modes: customers post errands and compare offers, while providers switch to provider mode to find nearby jobs and send offers. An AI assistant, Ask Suskii, turns a rough request into a clear job. Safety runs through the whole flow: ID checks before a provider's first job, a handover PIN that confirms the right person collected and delivered, live trip tracking and one-tap SOS. Behind it sits a Supabase backend with access rules enforced in the database on every table, encryption of sensitive fields and an audit log of staff access, plus Next.js web surfaces and infrastructure kept as code.",
       "highlights": [
-        { "value": "20+", "label": "Service categories at launch" },
-        { "value": "2-in-1", "label": "Customer and provider modes" },
-        { "value": "4", "label": "Safety layers on every job" },
-        { "value": "Live", "label": "On Google Play" }
+        {
+          "value": "20+",
+          "label": "Service categories at launch"
+        },
+        {
+          "value": "2-in-1",
+          "label": "Customer and provider modes"
+        },
+        {
+          "value": "4",
+          "label": "Safety layers on every job"
+        },
+        {
+          "value": "Live",
+          "label": "On Google Play"
+        }
       ],
       "features": [
-        { "title": "Post an errand in seconds", "description": "Say what you need, where to pick it up and where it goes, or let Ask Suskii write the request." },
-        { "title": "Compare offers, not guesses", "description": "Verified providers nearby send offers with their rating, completed jobs and price. Customers counter or accept." },
-        { "title": "Track and talk", "description": "Follow the provider on the map, chat in the app and share the trip with someone you trust." },
-        { "title": "Safety built in", "description": "ID checks, a handover PIN at collection and delivery, one-tap SOS and trusted contacts." },
-        { "title": "Earn as a provider", "description": "The same app becomes a provider's workplace: nearby requests, offers, active jobs, trust tiers and earnings." },
-        { "title": "Your data, your call", "description": "Light and dark themes, plus data export and account deletion in Settings." }
+        {
+          "title": "Post an errand in seconds",
+          "description": "Say what you need, where to pick it up and where it goes, or let Ask Suskii write the request."
+        },
+        {
+          "title": "Compare offers, not guesses",
+          "description": "Verified providers nearby send offers with their rating, completed jobs and price. Customers counter or accept."
+        },
+        {
+          "title": "Track and talk",
+          "description": "Follow the provider on the map, chat in the app and share the trip with someone you trust."
+        },
+        {
+          "title": "Safety built in",
+          "description": "ID checks, a handover PIN at collection and delivery, one-tap SOS and trusted contacts."
+        },
+        {
+          "title": "Earn as a provider",
+          "description": "The same app becomes a provider's workplace: nearby requests, offers, active jobs, trust tiers and earnings."
+        },
+        {
+          "title": "Your data, your call",
+          "description": "Light and dark themes, plus data export and account deletion in Settings."
+        }
       ],
       "imageUrl": "https://faberongroups.com/work/suskii-errands/hero.webp",
       "imageAlt": "A delivery rider hands a bag of groceries to a customer at her gate at sunset in Lagos.",
       "iconUrl": "https://faberongroups.com/work/suskii-errands/icon.webp",
       "gallery": [
-        { "src": "https://faberongroups.com/work/suskii-errands/light-1-home.webp", "alt": "Suskii home screen with Ask Suskii, Suskii Meet and New request." },
-        { "src": "https://faberongroups.com/work/suskii-errands/light-2-new-request.webp", "alt": "New request screen listing service categories such as errands, shopping and cleaning." },
-        { "src": "https://faberongroups.com/work/suskii-errands/dark-3-offers.webp", "alt": "A shopping request in dark mode showing its progress from Published to Confirmed." },
-        { "src": "https://faberongroups.com/work/suskii-errands/light-5-chat.webp", "alt": "In-app chat between a customer and a provider who is on the way." },
-        { "src": "https://faberongroups.com/work/suskii-errands/dark-6-provider-dashboard.webp", "alt": "Provider dashboard in dark mode with trust tier, balance and online switch." }
+        {
+          "src": "https://faberongroups.com/work/suskii-errands/light-1-home.webp",
+          "alt": "Suskii home screen with Ask Suskii, Suskii Meet and New request."
+        },
+        {
+          "src": "https://faberongroups.com/work/suskii-errands/light-2-new-request.webp",
+          "alt": "New request screen listing service categories such as errands, shopping and cleaning."
+        },
+        {
+          "src": "https://faberongroups.com/work/suskii-errands/dark-3-offers.webp",
+          "alt": "A shopping request in dark mode showing its progress from Published to Confirmed."
+        },
+        {
+          "src": "https://faberongroups.com/work/suskii-errands/light-5-chat.webp",
+          "alt": "In-app chat between a customer and a provider who is on the way."
+        },
+        {
+          "src": "https://faberongroups.com/work/suskii-errands/dark-6-provider-dashboard.webp",
+          "alt": "Provider dashboard in dark mode with trust tier, balance and online switch."
+        }
       ],
       "liveUrl": "https://play.google.com/store/apps/details?id=com.suskiierrands.app",
       "liveLabel": "Get it on Google Play",
@@ -55,7 +103,10 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 1
+      "order": 1,
+      "stacks": [
+        "flutter"
+      ]
     },
     {
       "id": "proj-ezike-oba",
@@ -64,7 +115,9 @@
       "tagline": "The community platform for Igbo-Eze North",
       "description": "The digital home of Igbo-Eze North Local Government Area, Enugu State: a web platform and Android app where citizens find each other, follow their communities, share news, find work and build together.",
       "category": "mobile",
-      "alsoIn": ["fullstack"],
+      "alsoIn": [
+        "fullstack"
+      ],
       "status": "live",
       "role": "Founder · Faberon Group Technologies",
       "company": "Faberon Group Technologies Limited",
@@ -83,18 +136,48 @@
       "challenge": "A local government area of towns, districts, villages and wards had no single place online where its people could find each other, hear about what is happening at home, or report problems that need fixing.",
       "solution": "Ezike Oba is a web platform and a native Android app on one shared Supabase backend, with the same accounts, row-level security and storage on both. It models the real Igbo-Eze North hierarchy, scopes posts to a village, a town or the whole area, and adds the tools a community needs: groups, messaging, events, a job board, a marketplace and a civic issues board on a map.",
       "highlights": [
-        { "value": "31", "label": "Villages in the communities directory" },
-        { "value": "20", "label": "Council wards covered" },
-        { "value": "249", "label": "Unit tests passing" },
-        { "value": "Web + Android", "label": "One shared backend" }
+        {
+          "value": "31",
+          "label": "Villages in the communities directory"
+        },
+        {
+          "value": "20",
+          "label": "Council wards covered"
+        },
+        {
+          "value": "249",
+          "label": "Unit tests passing"
+        },
+        {
+          "value": "Web + Android",
+          "label": "One shared backend"
+        }
       ],
       "features": [
-        { "title": "Communities directory", "description": "2 towns, 4 districts, 31 villages and 20 council wards, seeded from cited sources and editable by administrators." },
-        { "title": "Community feed", "description": "Posts scoped to a village, a town or the whole LGA, with public, community-only or followers-only visibility." },
-        { "title": "Groups, messaging and events", "description": "Public and private groups, direct and group chats, and a community events calendar." },
-        { "title": "Jobs and marketplace", "description": "A local job board with applicant privacy guards and a marketplace with multi-image listings." },
-        { "title": "Issues board and map", "description": "Civic infrastructure reports across the villages, with a status lifecycle, citizen confirmations and a Leaflet map." },
-        { "title": "Trust and moderation", "description": "Member verification, suspension controls and an append-only audit trail for administrators." }
+        {
+          "title": "Communities directory",
+          "description": "2 towns, 4 districts, 31 villages and 20 council wards, seeded from cited sources and editable by administrators."
+        },
+        {
+          "title": "Community feed",
+          "description": "Posts scoped to a village, a town or the whole LGA, with public, community-only or followers-only visibility."
+        },
+        {
+          "title": "Groups, messaging and events",
+          "description": "Public and private groups, direct and group chats, and a community events calendar."
+        },
+        {
+          "title": "Jobs and marketplace",
+          "description": "A local job board with applicant privacy guards and a marketplace with multi-image listings."
+        },
+        {
+          "title": "Issues board and map",
+          "description": "Civic infrastructure reports across the villages, with a status lifecycle, citizen confirmations and a Leaflet map."
+        },
+        {
+          "title": "Trust and moderation",
+          "description": "Member verification, suspension controls and an append-only audit trail for administrators."
+        }
       ],
       "iconUrl": "https://faberongroups.com/work/ezike-oba/icon.webp",
       "liveUrl": "https://ezikeoba.com",
@@ -104,7 +187,11 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 2
+      "order": 2,
+      "stacks": [
+        "nextjs",
+        "react-native"
+      ]
     },
     {
       "id": "proj-grocery-companion",
@@ -129,19 +216,34 @@
       ],
       "solution": "A cross-platform Expo app backed by Firebase: Firestore for the shared household data and its security rules, Cloud Functions for server-side work, and EAS for builds and releases.",
       "features": [
-        { "title": "Shared lists", "description": "One shopping list the whole household can add to and tick off." },
-        { "title": "Pantry", "description": "Keep track of what is already at home before you shop." },
-        { "title": "Recipes and meal plans", "description": "Plan the week's meals and turn them into a list." }
+        {
+          "title": "Shared lists",
+          "description": "One shopping list the whole household can add to and tick off."
+        },
+        {
+          "title": "Pantry",
+          "description": "Keep track of what is already at home before you shop."
+        },
+        {
+          "title": "Recipes and meal plans",
+          "description": "Plan the week's meals and turn them into a list."
+        }
       ],
       "iconUrl": "https://faberongroups.com/work/grocery-companion/icon.webp",
       "liveUrl": "https://play.google.com/store/apps/details?id=com.hubert24hrs.grocerycompanion",
       "liveLabel": "Get it on Google Play",
       "githubUrl": "https://github.com/Hubert24hrs/GroceryCompanion",
-      "todo": ["Add screenshots", "Add the problem it solved and any launch numbers"],
+      "todo": [
+        "Add screenshots",
+        "Add the problem it solved and any launch numbers"
+      ],
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 3
+      "order": 3,
+      "stacks": [
+        "react-native"
+      ]
     },
     {
       "id": "proj-food-omniscan",
@@ -153,20 +255,58 @@
       "status": "live",
       "role": "Founder · Faberon Group Technologies",
       "company": "Faberon Group Technologies Limited",
-      "technologies": [],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "ML Kit",
+        "Gemini vision",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Next.js",
+        "RevenueCat"
+      ],
       "features": [
-        { "title": "Scan packaged food", "description": "Point the camera at a product to look it up." },
-        { "title": "Ingredients and nutrition", "description": "See what is inside and how it adds up." },
-        { "title": "Allergens and recalls", "description": "Spot allergens and product recalls before you buy or eat." }
+        {
+          "title": "Scan packaged food",
+          "description": "Barcode scanning and label reading run on the device, with no upload needed."
+        },
+        {
+          "title": "Ingredients and nutrition",
+          "description": "See what is inside and how it adds up, with a score you can audit."
+        },
+        {
+          "title": "Allergens and recalls",
+          "description": "Spot allergens and product recalls before you buy or eat."
+        },
+        {
+          "title": "AI when it helps",
+          "description": "Gemini vision reads difficult labels, identifies products and recognises meals; its estimates are marked as estimates."
+        },
+        {
+          "title": "Nutrition assistant",
+          "description": "Ask questions about a product and get answers grounded in its data."
+        }
       ],
       "iconUrl": "https://faberongroups.com/work/food-omniscan/icon.webp",
       "liveUrl": "https://play.google.com/store/apps/details?id=app.foodomniscan.food_omniscan",
       "liveLabel": "Get it on Google Play",
-      "todo": ["Add the tech stack", "Say whether it uses AI, so it can also be filed under AI & ML", "Add screenshots"],
+      "todo": [
+        "Add screenshots"
+      ],
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 4
+      "order": 4,
+      "stacks": [
+        "flutter"
+      ],
+      "alsoIn": [
+        "ai"
+      ],
+      "solution": "A Flutter app scans barcodes and reads ingredient and nutrition labels on the device with ML Kit. A FastAPI and PostgreSQL backend parses ingredients, flags allergens and scores products with a deterministic engine that never calls an LLM, so every score is reproducible. Gemini vision steps in only where it helps: reading hard label photos, identifying a product from the front of the pack and recognising meals, including Nigerian and African dishes. A Next.js web app offers the same tools in the browser.",
+      "githubUrl": "https://github.com/Hubert24hrs/Food_OmniScan/tree/build/mvp-foundation"
     },
     {
       "id": "proj-dosealert",
@@ -178,18 +318,48 @@
       "status": "coming-soon",
       "role": "Founder · Faberon Group Technologies",
       "company": "Faberon Group Technologies Limited",
-      "technologies": [],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "SQLite",
+        "Local notifications",
+        "Firebase Auth",
+        "Crashlytics",
+        "RevenueCat"
+      ],
       "features": [
-        { "title": "Dose reminders", "description": "Reminders for every medication on its own schedule." },
-        { "title": "Dose tracking", "description": "A record of what was taken and when." },
-        { "title": "Private by design", "description": "Health data stays on the device." }
+        {
+          "title": "Dose reminders",
+          "description": "Reminders for every medication on its own schedule, delivered as local notifications."
+        },
+        {
+          "title": "Dose tracking",
+          "description": "A calendar record of what was taken and when."
+        },
+        {
+          "title": "Adherence reports",
+          "description": "Export a PDF report to share with a doctor or carer."
+        },
+        {
+          "title": "Private by design",
+          "description": "Health data stays on the device."
+        }
       ],
       "iconUrl": "https://faberongroups.com/work/dosealert/icon.webp",
-      "todo": ["Add the tech stack", "Add the Google Play link at launch", "Confirm whether the DoseTime repo is this app"],
+      "todo": [
+        "Add the Google Play link at launch",
+        "Add screenshots"
+      ],
       "metrics": {},
       "featured": false,
       "published": true,
-      "order": 5
+      "order": 5,
+      "stacks": [
+        "flutter"
+      ],
+      "solution": "A Flutter app that keeps medication schedules and dose history in an on-device SQLite database, fires reminders with local notifications and turns adherence into PDF reports you can share with a doctor.",
+      "githubUrl": "https://github.com/Hubert24hrs/DoseTime"
     },
     {
       "id": "proj-apc-2027",
@@ -215,7 +385,10 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 6
+      "order": 6,
+      "stacks": [
+        "web"
+      ]
     },
     {
       "id": "proj-ags-events",
@@ -240,7 +413,10 @@
       "metrics": {},
       "featured": true,
       "published": true,
-      "order": 7
+      "order": 7,
+      "stacks": [
+        "web"
+      ]
     },
     {
       "id": "proj-portfolio-website",
@@ -266,11 +442,16 @@
       "imageAlt": "Idoko Hubert portfolio website",
       "liveUrl": "https://www.idokohubert.com",
       "githubUrl": "https://github.com/Hubert24hrs/idoko-hubert-portfolio",
-      "todo": ["Replace the screenshot with one of the redesigned site"],
+      "todo": [
+        "Replace the screenshot with one of the redesigned site"
+      ],
       "metrics": {},
       "featured": false,
       "published": true,
-      "order": 8
+      "order": 8,
+      "stacks": [
+        "nextjs"
+      ]
     }
   ],
   "certifications": [],

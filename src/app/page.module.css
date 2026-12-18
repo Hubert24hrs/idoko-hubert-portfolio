@@ -200,77 +200,15 @@
     color: var(--text-primary);
 }
 
-/* ---------- Work ---------- */
-.workLead,
-.workRest {
-    display: grid;
-    gap: 1.25rem;
+.inlineLink {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
 }
 
-.workRest {
-    margin-top: 1.25rem;
-}
-
-/* ---------- Faberon products ---------- */
-.products {
-    background: var(--background-secondary);
-    border-block: 1px solid var(--border-light);
-}
-
-.productList {
-    display: grid;
-    gap: 0.75rem;
-}
-
-.product {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.125rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    transition: border-color var(--transition-base), transform var(--transition-base);
-}
-
-.product:hover,
-.product:focus-within {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
-}
-
-.productIcon {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 22%;
-    flex-shrink: 0;
-    box-shadow: 0 0 0 1px var(--border);
-}
-
-.productText {
-    flex: 1;
-    min-width: 0;
-}
-
-.productText h3 {
-    font-size: var(--text-lg);
-}
-
-.productText p {
-    font-size: var(--text-sm);
-}
-
-.productLink::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-}
-
-.product > span:last-child {
-    font-size: var(--text-xs);
-    flex-shrink: 0;
+.inlineLink:hover {
+    text-decoration-color: var(--primary);
 }
 
 /* ---------- Capabilities bento ---------- */
@@ -354,9 +292,6 @@
 
 /* ---------- Breakpoints ---------- */
 @media (min-width: 640px) {
-    .productList {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
     .bento {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -386,13 +321,7 @@
         border-right-width: 0;
     }
 
-    .workLead {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
-    .workRest {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (min-width: 900px) {
@@ -407,13 +336,7 @@
 }
 
 @media (min-width: 1024px) {
-    .workRest {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
-    .productList {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
     .bento {
         grid-template-columns: repeat(6, minmax(0, 1fr));
