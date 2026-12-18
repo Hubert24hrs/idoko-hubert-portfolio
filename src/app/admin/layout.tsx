@@ -1,4 +1,5 @@
 import AdminSidebar from './AdminSidebar';
+import { AuthProvider } from '@/components/AuthProvider';
 import styles from './admin.module.css';
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
@@ -22,6 +23,7 @@ export default async function AdminLayout({
     // But this is a Server Component, so can't check pathname easily without headers.
 
     return (
+        <AuthProvider>
         <div className={styles.adminLayout}>
             {/* We might need client logic to hide sidebar on login, or just assume auth pages are effectively separate */}
             <AdminSidebar />
@@ -29,5 +31,6 @@ export default async function AdminLayout({
                 {children}
             </main>
         </div>
+        </AuthProvider>
     );
 }

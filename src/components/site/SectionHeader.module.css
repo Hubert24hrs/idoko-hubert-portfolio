@@ -1,0 +1,38 @@
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: var(--space-2xl);
+}
+
+.text {
+    max-width: 46rem;
+}
+
+.title {
+    margin-top: 0.75rem;
+    font-size: var(--text-3xl);
+}
+
+.pageTitle {
+    margin-top: 0.75rem;
+    font-size: var(--text-4xl);
+}
+
+.description {
+    margin-top: 1rem;
+    font-size: var(--text-lg);
+    max-width: 40rem;
+}
+
+@media (min-width: 768px) {
+    .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .action {
+        flex-shrink: 0;
+    }
+}

@@ -1,78 +1,87 @@
 import Link from 'next/link';
-import { Linkedin, Github, Twitter, Heart, Instagram, Facebook } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { navItems, site } from '@/lib/site';
 import styles from './Footer.module.css';
 
-const navLinks = [
-    { label: 'About', href: '/#about' },
-    { label: 'Skills', href: '/#skills' },
-    { label: 'Projects', href: '/#projects' },
-    { label: 'Certifications', href: '/#certifications' },
-    { label: 'Contact', href: '/#contact' },
-    { label: 'Blog', href: '/blog' },
-];
-
 const socialLinks = [
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/hubert-idoko-47b817342', icon: Linkedin },
-    { name: 'GitHub', href: 'https://github.com/Hubert24hrs', icon: Github },
+    { name: 'GitHub', href: site.links.github, icon: Github },
+    { name: 'LinkedIn', href: site.links.linkedin, icon: Linkedin },
+    { name: 'Email', href: `mailto:${site.email}`, icon: Mail },
 ];
 
-export default function Footer() {
-    const currentYear = new Date().getFullYear();
+export default function Footer({ showCta = true }: { showCta?: boolean }) {
+    const year = new Date().getFullYear();
 
     return (
-        <footer className={styles.footer} role="contentinfo">
-            <div className={styles.footerContainer}>
-                <div className={styles.footerTop}>
-                    <div className={styles.footerBrand}>
-                        <div className={styles.footerLogo}>IH.dev</div>
-                        <p className={styles.footerTagline}>
-                            AI & ML Engineer designing intelligent, scalable solutions
-                            for complex business challenges.
+        <footer className={styles.footer}>
+            <div className="container">
+                {showCta && (
+                <div className={styles.cta}>
+                    <div>
+                        <p className="eyebrow">Have a project in mind?</p>
+                        <h2 className={styles.ctaTitle}>Let&apos;s build something that ships.</h2>
+                    </div>
+                    <Link href="/contact" className="btn btn-primary">
+                        Start a conversation <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                </div>
+                )}
+
+                <div className={styles.grid}>
+                    <div className={styles.brand}>
+                        <p className={styles.name}>{site.name}</p>
+                        <p className={styles.tagline}>
+                            {site.role}. Founder of{' '}
+                            <a href={site.company.url} target="_blank" rel="noopener noreferrer">
+                                {site.company.shortName}
+                            </a>
+                            , based in {site.location}.
                         </p>
                     </div>
 
-                    <nav className={styles.footerNav} aria-label="Footer navigation">
-                        <div className={styles.footerColumn}>
-                            <h4>Navigation</h4>
-                            <div className={styles.footerLinks}>
-                                {navLinks.map((link) => (
-                                    <Link key={link.href} href={link.href} className={styles.footerLink}>
-                                        {link.label}
+                    <nav aria-label="Footer" className={styles.column}>
+                        <p className={styles.heading}>Site</p>
+                        <ul>
+                            {[{ label: 'Home', href: '/' }, ...navItems].map((item) => (
+                                <li key={item.href}>
+                                    <Link href={item.href} className={styles.link}>
+                                        {item.label}
                                     </Link>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className={styles.footerColumn}>
-                            <h4>Resources</h4>
-                            <div className={styles.footerLinks}>
-                                <Link href="/resume.pdf" className={styles.footerLink} target="_blank">
-                                    Resume
-                                </Link>
-                            </div>
-                        </div>
+                                </li>
+                            ))}
+                        </ul>
                     </nav>
+
+                    <div className={styles.column}>
+                        <p className={styles.heading}>Elsewhere</p>
+                        <ul>
+                            {socialLinks.map(({ name, href, icon: Icon }) => (
+                                <li key={name}>
+                                    <a
+                                        href={href}
+                                        className={styles.link}
+                                        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                    >
+                                        <Icon aria-hidden="true" /> {name}
+                                    </a>
+                                </li>
+                            ))}
+                            <li>
+                                <a href={site.company.url} className={styles.link} target="_blank" rel="noopener noreferrer">
+                                    <ArrowUpRight aria-hidden="true" /> Faberon Group
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div className={styles.footerBottom}>
-                    <p className={styles.copyright}>
-                        © {currentYear} Idoko Hubert. Built with <Heart size={14} style={{ display: 'inline', verticalAlign: 'middle', color: 'var(--accent)' }} /> and Next.js
+                <div className={styles.bottom}>
+                    <p>
+                        © {year} {site.name}. All rights reserved.
                     </p>
-
-                    <div className={styles.footerSocial}>
-                        {socialLinks.map((link) => (
-                            <a
-                                key={link.name}
-                                href={link.href}
-                                className={styles.socialIconBtn}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={link.name}
-                            >
-                                <link.icon size={18} aria-hidden="true" />
-                            </a>
-                        ))}
-                    </div>
+                    <Link href="/privacy" className={styles.link}>
+                        Privacy
+                    </Link>
                 </div>
             </div>
         </footer>

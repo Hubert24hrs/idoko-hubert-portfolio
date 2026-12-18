@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# idokohubert.com
 
-## Getting Started
+Portfolio of Idoko Hubert: AI & ML engineer, full-stack developer and founder of Faberon Group Technologies.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19 and TypeScript, deployed on Vercel.
+
+## Pages
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Hero, selected work, Faberon Group apps, capabilities, process |
+| `/projects` | Every project, filterable by area (`?category=mobile`) and searchable (`?q=flutter`) |
+| `/projects/[slug]` | Case study for one project |
+| `/about` | Bio, experience and skills |
+| `/contact` | Contact form and direct channels |
+| `/blog` | Posts from the CMS (needs the database) |
+| `/admin` | CMS for projects, posts, certifications, testimonials and messages |
+
+## Content
+
+- **Projects** live in [`src/data/portfolio-data.json`](src/data/portfolio-data.json) when no database is configured, or in Postgres through the admin CMS when `DATABASE_URL` is set. Fields are typed in [`src/lib/projects.ts`](src/lib/projects.ts).
+  - `category` is one of `ai`, `mobile`, `fullstack`, `data`; `alsoIn` lists extra categories a project appears under.
+  - `status` is `live`, `coming-soon` or `in-development`.
+  - `todo` records facts still missing. It is never rendered.
+- **Site-wide copy** (name, years of experience, links, stats, capabilities) lives in [`src/lib/site.ts`](src/lib/site.ts).
+
+## Design
+
+Design tokens are CSS variables in [`src/app/globals.css`](src/app/globals.css). The site is dark by default with a light theme on `[data-theme="light"]`; the choice is saved in `localStorage` and applied before first paint. Fonts (Space Grotesk and Inter) are self-hosted through `next/font`. Motion is subtle and switched off for people who prefer reduced motion.
+
+## Running locally
 
 ```bash
+npm ci
+cp .env.example .env.local   # fill in what you need; the public site runs without any of it
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Generate the Prisma client and build for production |
+| `npm run lint` | ESLint |
+| `npm run hash-password` | Create the bcrypt hash for `ADMIN_PASSWORD_HASH` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [`.env.example`](.env.example). Without `DATABASE_URL` the site reads from the JSON file, the contact form answers 503 and offers email instead, and the blog is empty. The admin login needs `AUTH_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`.

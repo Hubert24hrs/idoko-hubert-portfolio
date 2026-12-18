@@ -6,37 +6,26 @@
 
 import { prisma } from '@/lib/db';
 import portfolioData from '@/data/portfolio-data.json';
+import { getCategoryLabel, type Project, type ProjectCategory } from '@/lib/projects';
+
+export * from '@/lib/projects';
+
+type JsonProject = Omit<Project, 'categoryLabel'>;
 
 // JSON fallback helpers
-function getJsonProjects() {
-    return (portfolioData.projects || []).map((p: any) => ({
-        ...p,
-        categoryLabel: getCategoryLabel(p.category),
-        technologies: p.technologies || [],
-        metrics: p.metrics || {},
-    }));
+function getJsonProjects(): Project[] {
+    return (portfolioData.projects as unknown as JsonProject[])
+        .map((p) => ({
+            ...p,
+            categoryLabel: getCategoryLabel(p.category),
+            technologies: p.technologies || [],
+            metrics: p.metrics || {},
+        }))
+        .sort((a, b) => a.order - b.order);
 }
 function getJsonCertifications() { return portfolioData.certifications || []; }
 function getJsonTestimonials() { return portfolioData.testimonials || []; }
 
-// Types - Keeping these consistent with frontend expectations
-export interface Project {
-    id: string;
-    title: string;
-    slug: string;
-    description: string;
-    longDescription?: string;
-    category: 'ai' | 'data' | 'fullstack';
-    categoryLabel: string;
-    technologies: string[];
-    imageUrl?: string;
-    liveUrl?: string | null;
-    githubUrl?: string | null;
-    metrics?: Record<string, string>;
-    featured: boolean;
-    published: boolean;
-    order: number;
-}
 
 export interface Certification {
     id: string;
@@ -112,7 +101,7 @@ async function getSettingsRecord() {
 
 export async function getProjects(publishedOnly = true): Promise<Project[]> {
     if (!prisma) {
-        return getJsonProjects().filter((p: any) => !publishedOnly || p.published);
+        return getJsonProjects().filter((p) => !publishedOnly || p.published);
     }
     const where = publishedOnly ? { published: true } : {};
     const projects = await prisma.project.findMany({
@@ -122,7 +111,7 @@ export async function getProjects(publishedOnly = true): Promise<Project[]> {
 
     return projects.map((p: any) => ({
         ...p,
-        category: p.category as 'ai' | 'data' | 'fullstack', // Cast or validate
+        category: p.category as ProjectCategory, // Cast or validate
         categoryLabel: getCategoryLabel(p.category),
         technologies: p.technologies ? JSON.parse(p.technologies) : [],
         metrics: p.metrics ? JSON.parse(p.metrics) : {},
@@ -143,7 +132,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 
     return {
         ...p,
-        category: p.category as 'ai' | 'data' | 'fullstack',
+        category: p.category as ProjectCategory,
         categoryLabel: getCategoryLabel(p.category),
         technologies: p.technologies ? JSON.parse(p.technologies) : [],
         metrics: p.metrics ? JSON.parse(p.metrics) : {},
@@ -175,7 +164,7 @@ export async function createProject(project: Omit<Project, 'id'>): Promise<Proje
 
     return {
         ...p,
-        category: p.category as 'ai' | 'data' | 'fullstack',
+        category: p.category as ProjectCategory,
         categoryLabel: getCategoryLabel(p.category),
         technologies: p.technologies ? JSON.parse(p.technologies) : [],
         metrics: p.metrics ? JSON.parse(p.metrics) : {},
@@ -200,7 +189,7 @@ export async function updateProject(id: string, updates: Partial<Project>): Prom
 
         return {
             ...p,
-            category: p.category as 'ai' | 'data' | 'fullstack',
+            category: p.category as ProjectCategory,
             categoryLabel: getCategoryLabel(p.category),
             technologies: p.technologies ? JSON.parse(p.technologies) : [],
             metrics: p.metrics ? JSON.parse(p.metrics) : {},
@@ -223,14 +212,6 @@ export async function deleteProject(id: string): Promise<boolean> {
     }
 }
 
-function getCategoryLabel(category: string): string {
-    const labels: Record<string, string> = {
-        ai: 'AI & ML',
-        data: 'Data Solutions',
-        fullstack: 'Full-Stack',
-    };
-    return labels[category] || category;
-}
 
 
 // ============== Certifications ==============
