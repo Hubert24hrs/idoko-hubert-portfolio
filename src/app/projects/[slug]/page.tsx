@@ -241,6 +241,20 @@ export default async function CaseStudyPage({ params }: Props) {
                     </section>
                 )}
 
+                <section className="container" aria-labelledby="case-cta-title">
+                    <div className={styles.cta}>
+                        <div>
+                            <p className="eyebrow">Want something like this?</p>
+                            <h2 id="case-cta-title" className={styles.ctaTitle}>
+                                Let&apos;s talk about what you&apos;re building.
+                            </h2>
+                        </div>
+                        <Link href="/contact" className="btn btn-primary btn-lg">
+                            Start a project <ArrowRight aria-hidden="true" />
+                        </Link>
+                    </div>
+                </section>
+
                 {next && next.slug !== project.slug && (
                     <nav className="container" aria-label="Next project">
                         <Link href={`/projects/${next.slug}`} className={styles.next}>
