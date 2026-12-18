@@ -49,6 +49,54 @@ export const stats = [
     { value: '1', label: 'Software company founded' },
 ] as const;
 
+/** What a client can hire me for. Offers only, no prices or turnaround promises. */
+export const services = [
+    {
+        key: 'mvp',
+        title: 'Launch your product',
+        body: 'From a rough idea to a live web platform or app: product design, frontend, backend, payments and launch.',
+        points: ['Product and UX design', 'Web, Android and iOS', 'Auth, payments and admin', 'Launch and handover'],
+    },
+    {
+        key: 'ai',
+        title: 'Put AI to work',
+        body: 'Assistants, vision and recommendations built into your product, with a person in charge of the decisions that matter.',
+        points: ['LLM assistants and search', 'Computer vision and OCR', 'Recommendation systems', 'Evaluation and monitoring'],
+    },
+    {
+        key: 'mobile',
+        title: 'Ship a mobile app',
+        body: 'One codebase for Android and iOS in Flutter or React Native, taken all the way to the Google Play listing.',
+        points: ['Flutter or React Native', 'Offline-first data', 'Push notifications', 'Store release and updates'],
+    },
+    {
+        key: 'data',
+        title: 'Data and cloud foundations',
+        body: 'Pipelines, dashboards and infrastructure that keep your numbers right and your product online.',
+        points: ['ETL pipelines and warehouses', 'Dashboards and reporting', 'CI/CD and Docker', 'AWS, Azure or GCP'],
+    },
+] as const;
+
+/** Reasons to work with me. Each one is backed by something on this site. */
+export const reasons = [
+    {
+        title: 'One engineer, model to app store',
+        body: 'AI, backend, web and mobile in one person, so nothing gets lost between specialists and you have one person to talk to.',
+    },
+    {
+        title: 'Shipped, not just prototyped',
+        body: 'Four apps live on Google Play and production web platforms in use today. I take work all the way to launch.',
+    },
+    {
+        title: 'A founder who thinks about the business',
+        body: 'I run Faberon Group and build our own products, so I weigh every feature against cost, time and what users need.',
+    },
+    {
+        title: 'Working hours that overlap',
+        body: 'Based in Lagos on West Africa Time (UTC+1): the same working day as the UK and Europe, with overlap into US mornings.',
+    },
+] as const;
+
 /** Skill groups, from the original Skills section plus the stacks used in the projects. Websites and mobile apps share one group. */
 export const capabilities = [
     {

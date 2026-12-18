@@ -273,6 +273,26 @@
     box-shadow: var(--shadow-lg);
 }
 
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: var(--space-2xl);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    background:
+        radial-gradient(60% 90% at 0% 0%, var(--primary-soft), transparent 70%),
+        var(--surface);
+}
+
+.ctaTitle {
+    margin-top: 0.5rem;
+    font-size: var(--text-2xl);
+}
+
 .next {
     display: flex;
     flex-direction: column;

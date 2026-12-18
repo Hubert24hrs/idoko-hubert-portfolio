@@ -19,6 +19,8 @@ interface AreaFoldersProps {
     /** Where each folder's "Explore" link points; defaults to the matching section on /projects */
     exploreHref?: (area: Area) => string;
     headingLevel?: 'h2' | 'h3';
+    /** Show the area's skills in the open panel; areas without projects always show them */
+    showSkills?: boolean;
 }
 
 /* Folder outlines in 0..1 units, so they scale with the folder. Drawn from a 260 x 210 sketch. */
@@ -41,6 +43,7 @@ export default function AreaFolders({
     groups,
     exploreHref = (area) => `/projects#${area.id}`,
     headingLevel = 'h3',
+    showSkills = true,
 }: AreaFoldersProps) {
     const [openId, setOpenId] = useState<string | null>(null);
     const panelRef = useRef<HTMLDivElement>(null);
@@ -187,13 +190,15 @@ export default function AreaFolders({
                                     </button>
                                 </div>
 
-                                <ul className={styles.skills} aria-label="Skills">
-                                    {open.area.skills.map((s) => (
-                                        <li key={s} className="tag">
-                                            {s}
-                                        </li>
-                                    ))}
-                                </ul>
+                                {(showSkills || open.projects.length === 0) && (
+                                    <ul className={styles.skills} aria-label="Skills">
+                                        {open.area.skills.map((s) => (
+                                            <li key={s} className="tag">
+                                                {s}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
 
                                 {open.projects.length > 0 ? (
                                     <ul className={styles.grid}>

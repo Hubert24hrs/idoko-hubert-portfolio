@@ -16,15 +16,24 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
         <footer className={styles.footer}>
             <div className="container">
                 {showCta && (
-                <div className={styles.cta}>
-                    <div>
-                        <p className="eyebrow">Have a project in mind?</p>
-                        <h2 className={styles.ctaTitle}>Let&apos;s build something that ships.</h2>
+                    <div className={styles.cta}>
+                        <div className={styles.ctaGlow} aria-hidden="true" />
+                        <div>
+                            <p className="eyebrow">Have a project in mind?</p>
+                            <h2 className={styles.ctaTitle}>Let&apos;s build something people love to use.</h2>
+                            <p className={styles.ctaLead}>
+                                Tell me where you are and where you want to be. I&apos;ll reply with how I&apos;d approach it.
+                            </p>
+                        </div>
+                        <div className={styles.ctaActions}>
+                            <Link href="/contact" className="btn btn-primary btn-lg">
+                                Start a project <ArrowUpRight aria-hidden="true" />
+                            </Link>
+                            <a href={`mailto:${site.email}`} className="btn btn-secondary btn-lg" title={site.email}>
+                                <Mail aria-hidden="true" /> Email me
+                            </a>
+                        </div>
                     </div>
-                    <Link href="/contact" className="btn btn-primary">
-                        Start a conversation <ArrowUpRight aria-hidden="true" />
-                    </Link>
-                </div>
                 )}
 
                 <div className={styles.grid}>
