@@ -14,7 +14,7 @@ import styles from './about.module.css';
 
 export const metadata: Metadata = pageMetadata({
     title: 'About',
-    description: `${site.name} is an AI & ML engineer, full-stack developer and founder of Faberon Group Technologies, with ${site.yearsExperience} of experience.`,
+    description: `${site.name} is an AI & ML engineer, full-stack developer and founder of Faberon Groups Technologies Limited, with ${site.yearsExperience} of experience.`,
     path: '/about',
 });
 
@@ -28,12 +28,12 @@ export default async function AboutPage() {
             role: site.company.role,
             org: site.company.name,
             href: site.company.url,
-            body: `I founded Faberon Group, a software company in ${site.location} that builds custom SaaS, AI agents and mobile apps. I lead product and engineering across our own apps: ${faberonApps.join(', ')}.`,
+            body: `I founded Faberon Groups Technologies Limited, a software company in ${site.location} that builds custom SaaS, AI agents and mobile apps. I lead product and engineering across our own apps: ${faberonApps.join(', ')}.`,
         },
         {
             role: 'Independent engineer',
             org: 'AI, data, web and mobile',
-            body: `Alongside Faberon, I design and deliver production systems for businesses and organisations${
+            body: `Alongside Faberon Groups Technologies Limited, I design and deliver production systems for businesses and organisations${
                 clientWork.length ? `, including ${clientWork.join(' and ')}` : ''
             }: machine learning, data pipelines, web platforms and the cloud they run on.`,
         },

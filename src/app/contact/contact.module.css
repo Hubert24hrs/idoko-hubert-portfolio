@@ -136,6 +136,28 @@ a.channel:hover .channelValue {
     color: var(--text-muted);
 }
 
+.whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-top: 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.whatsapp svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #25d366;
+}
+
+.whatsapp:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .emailIcon {
     width: 2rem;
     height: 2rem;

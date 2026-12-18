@@ -26,7 +26,7 @@ export default function ProjectCard({
             <div className={styles.body}>
                 <div className={styles.meta}>
                     <span>{project.categoryLabel}</span>
-                    {project.company && <span>Faberon Group</span>}
+                    {project.company && <span>{project.company}</span>}
                     {project.isClientWork && <span>Client work</span>}
                     <StatusBadge status={project.status} />
                 </div>

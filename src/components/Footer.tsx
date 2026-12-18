@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { navItems, site } from '@/lib/site';
 import styles from './Footer.module.css';
 
@@ -7,6 +7,7 @@ const socialLinks = [
     { name: 'GitHub', href: site.links.github, icon: Github },
     { name: 'LinkedIn', href: site.links.linkedin, icon: Linkedin },
     { name: 'Email', href: `mailto:${site.email}`, icon: Mail },
+    { name: 'WhatsApp', href: site.whatsapp.url, icon: MessageCircle },
 ];
 
 export default function Footer({ showCta = true }: { showCta?: boolean }) {
@@ -29,6 +30,14 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                             <Link href="/contact" className="btn btn-primary btn-lg">
                                 Start a project <ArrowUpRight aria-hidden="true" />
                             </Link>
+                            <a
+                                href={site.whatsapp.url}
+                                className={`btn btn-lg ${styles.whatsappBtn}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <MessageCircle aria-hidden="true" /> Chat on WhatsApp
+                            </a>
                             <a href={`mailto:${site.email}`} className="btn btn-secondary btn-lg" title={site.email}>
                                 <Mail aria-hidden="true" /> Email me
                             </a>
@@ -77,7 +86,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                             ))}
                             <li>
                                 <a href={site.company.url} className={styles.link} target="_blank" rel="noopener noreferrer">
-                                    <ArrowUpRight aria-hidden="true" /> Faberon Group
+                                    <ArrowUpRight aria-hidden="true" /> Faberon Groups Technologies Limited
                                 </a>
                             </li>
                         </ul>
@@ -93,6 +102,16 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                     </Link>
                 </div>
             </div>
+            <a
+                href={site.whatsapp.url}
+                className={styles.whatsappFloat}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat with ${site.name} on WhatsApp`}
+            >
+                <MessageCircle aria-hidden="true" />
+                <span className={styles.whatsappLabel}>WhatsApp</span>
+            </a>
         </footer>
     );
 }

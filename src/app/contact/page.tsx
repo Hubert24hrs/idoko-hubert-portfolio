@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Check, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Github, Linkedin, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/site/ContactForm';
@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 const channels = [
     { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: Mail },
+    { label: 'WhatsApp', value: site.whatsapp.number, href: site.whatsapp.url, icon: MessageCircle },
     { label: 'Phone', value: site.phone, href: `tel:${site.phone}`, icon: Phone },
     { label: 'LinkedIn', value: 'Idoko Hubert', href: site.links.linkedin, icon: Linkedin },
     { label: 'GitHub', value: 'Hubert24hrs', href: site.links.github, icon: Github },
@@ -99,6 +100,9 @@ export default function ContactPage() {
                             Write to {site.email} <ArrowUpRight aria-hidden="true" />
                         </a>
                         <p className={styles.note}>Opens your email app with these questions filled in.</p>
+                        <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>
+                            <MessageCircle aria-hidden="true" /> Prefer chat? Message me on WhatsApp
+                        </a>
                     </div>
                 )}
             </main>
