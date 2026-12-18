@@ -289,12 +289,17 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin: 1rem 0 1.5rem;
+    margin-top: 1rem;
+}
+
+.skills + .empty {
+    margin-top: 1.5rem;
 }
 
 .grid {
     display: grid;
     gap: 1.25rem;
+    margin-top: 1.5rem;
 }
 
 @media (min-width: 640px) {

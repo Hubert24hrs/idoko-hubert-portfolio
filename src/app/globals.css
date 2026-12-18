@@ -121,7 +121,8 @@
   --primary-soft: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.1);
   --primary-gradient: linear-gradient(135deg, var(--primary) 0%, hsl(262, 70%, 55%) 100%);
 
-  --accent-l: 50%;
+  /* 40% keeps orange text above 4.5:1 on the light background */
+  --accent-l: 40%;
   --accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.1);
   --success: hsl(152, 65%, 32%);
   --success-soft: hsla(152, 65%, 32%, 0.1);
@@ -327,6 +328,13 @@ p {
 .btn-primary {
   background: var(--primary);
   color: var(--text-inverse);
+  box-shadow: 0 10px 30px -12px var(--primary), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-lg {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  font-size: var(--text-base);
 }
 
 .btn-primary:hover:not(:disabled) {
