@@ -19,7 +19,8 @@ export const site = {
     yearsExperienceShort: '8+',
     location: 'Lagos, Nigeria',
     email: 'hubert@idokohubert.com',
-    phone: '+2348111605155',
+    // Same number for calls and WhatsApp
+    phone: { display: '+234 703 028 8378', tel: '+2347030288378' },
     whatsapp: {
         number: '+234 703 028 8378',
         // wa.me wants the number without + or spaces; the text pre-fills the first message
