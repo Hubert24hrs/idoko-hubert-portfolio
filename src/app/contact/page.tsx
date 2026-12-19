@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 const channels = [
     { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: Mail },
     { label: 'WhatsApp', value: site.whatsapp.number, href: site.whatsapp.url, icon: MessageCircle },
-    { label: 'Phone', value: site.phone, href: `tel:${site.phone}`, icon: Phone },
+    { label: 'Phone', value: site.phone.display, href: `tel:${site.phone.tel}`, icon: Phone },
     { label: 'LinkedIn', value: 'Idoko Hubert', href: site.links.linkedin, icon: Linkedin },
     { label: 'GitHub', value: 'Hubert24hrs', href: site.links.github, icon: Github },
 ];
